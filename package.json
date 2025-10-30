@@ -1,0 +1,43 @@
+{
+  "name": "construction-planner",
+  "version": "1.0.0",
+  "description": "Construction project planner MVP",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:server\" \"pnpm run dev:web\"",
+    "dev:server": "cd server && pnpm run dev",
+    "dev:web": "cd web && pnpm run dev",
+    "build": "pnpm run build:server && pnpm run build:web",
+    "build:server": "cd server && pnpm run build",
+    "build:web": "cd web && pnpm run build",
+    "test": "pnpm run test:server && pnpm run test:web",
+    "test:server": "cd server && pnpm test",
+    "test:web": "cd web && pnpm test",
+    "lint": "pnpm run lint:server && pnpm run lint:web",
+    "lint:server": "cd server && pnpm run lint",
+    "lint:web": "cd web && pnpm run lint",
+    "lint:fix": "pnpm run lint:fix:server && pnpm run lint:fix:web",
+    "lint:fix:server": "cd server && pnpm run lint:fix",
+    "lint:fix:web": "cd web && pnpm run lint:fix",
+    "format": "pnpm run format:server && pnpm run format:web",
+    "format:server": "cd server && pnpm run format",
+    "format:web": "cd web && pnpm run format",
+    "migrate:up": "cd server && pnpm run migrate:up",
+    "migrate:down": "cd server && pnpm run migrate:down",
+    "seed:templates": "cd server && pnpm run seed:templates",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up db",
+    "docker:dev:down": "docker compose -f docker-compose.dev.yml down",
+    "install:all": "cd server && pnpm install && cd ../web && pnpm install",
+    "ci": "pnpm run lint && pnpm run test && pnpm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "server",
+    "web"
+  ]
+}

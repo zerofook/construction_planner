@@ -1,0 +1,10 @@
+FROM postgres:16
+
+# Create a custom entrypoint script to handle initialization
+COPY docker/postgres-init.sh /docker-entrypoint-initdb.d/
+
+# Set proper permissions
+RUN chmod +x /docker-entrypoint-initdb.d/postgres-init.sh
+
+# Expose PostgreSQL port
+EXPOSE 5432
