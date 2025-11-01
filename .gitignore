@@ -1,5 +1,6 @@
 # Node/pnpm
-node_modules/
+node_modules
+kb.index.json
 .pnpm-store/
 pnpm-debug.log
 *.log

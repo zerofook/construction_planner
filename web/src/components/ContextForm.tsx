@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { z } from 'zod';
 import { ProjectContext, Category } from '../types';
 
@@ -14,14 +14,33 @@ const contextSchema = z.object({
 interface ContextFormProps {
   onSubmit: (context: ProjectContext) => void;
   loading?: boolean;
+  prefillContext?: Partial<ProjectContext>;
 }
 
-export function ContextForm({ onSubmit, loading = false }: ContextFormProps) {
+export function ContextForm({ onSubmit, loading = false, prefillContext }: ContextFormProps) {
   const [formData, setFormData] = useState<Partial<ProjectContext>>({
-    category: 'paint',
-    interior: true,
+    category: prefillContext?.category || 'paint',
+    interior: prefillContext?.interior !== undefined ? prefillContext.interior : true,
+    area_m2: prefillContext?.area_m2,
+    substrate: prefillContext?.substrate,
+    ceiling: prefillContext?.ceiling,
+    has_old_paint: prefillContext?.has_old_paint,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (prefillContext) {
+      setFormData((prev) => ({
+        ...prev,
+        category: prefillContext.category || prev.category,
+        interior: prefillContext.interior !== undefined ? prefillContext.interior : prev.interior,
+        area_m2: prefillContext.area_m2 !== undefined ? prefillContext.area_m2 : prev.area_m2,
+        substrate: prefillContext.substrate !== undefined ? prefillContext.substrate : prev.substrate,
+        ceiling: prefillContext.ceiling !== undefined ? prefillContext.ceiling : prev.ceiling,
+        has_old_paint: prefillContext.has_old_paint !== undefined ? prefillContext.has_old_paint : prev.has_old_paint,
+      }));
+    }
+  }, [prefillContext]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

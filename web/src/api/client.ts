@@ -37,6 +37,18 @@ class ApiClient {
   async getProject(id: string): Promise<Project> {
     return this.request<Project>(`/projects/${id}`);
   }
+
+  async generatePlanFromDescription(description: string): Promise<{
+    context: ProjectContext;
+    baselineChoice: any;
+    plan: GeneratedPlan;
+    notesUsed: Array<{ id: string; title: string }>;
+  }> {
+    return this.request('/plan/freeform', {
+      method: 'POST',
+      body: JSON.stringify({ description }),
+    });
+  }
 }
 
 export const apiClient = new ApiClient();

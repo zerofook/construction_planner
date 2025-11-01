@@ -5,6 +5,7 @@ import { config } from './config';
 import { seedTemplates } from './services/templates';
 import generateRouter from './routes/generate';
 import projectsRouter from './routes/projects';
+import planFreeformRouter from './routes/plan-freeform';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/api/health', (_req, res) => {
 // Routes
 app.use('/api/generate', generateRouter);
 app.use('/api/projects', projectsRouter);
+app.use('/api/plan', planFreeformRouter);
 
 // Error handling
 app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
